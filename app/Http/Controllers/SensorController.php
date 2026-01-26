@@ -33,9 +33,9 @@ class SensorController extends Controller
         
         //nilai status kekeruhan
         if ($nilaikekeruhan > 75) {
-        $status = 'KERUH';
-    } elseif ($nilaikekeruhan > 30) {
         $status = 'KOTOR';
+    } elseif ($nilaikekeruhan > 30) {
+        $status = 'KERUH';
     } else {
         $status = 'BERSIH';
     }
