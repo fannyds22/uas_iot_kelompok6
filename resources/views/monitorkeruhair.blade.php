@@ -442,35 +442,51 @@ document.addEventListener('DOMContentLoaded', function () {
     function updateUI(data) {
         if (!data || data.nilai === null) return;
 
-        document.getElementById('ntuValue').innerText = data.nilai;
-        document.getElementById('statusAir').innerText = data.status;
-
-        resetLED();
-
+        const ntu = data.nilai;
         const status = data.status.toUpperCase();
+
+        document.getElementById('ntuValue').innerText = ntu;
+        document.getElementById('statusAir').innerText = status;
+
         const statusCard = document.getElementById('statusCard');
         const note = document.getElementById('intrusionNote');
-        const water = document.getElementById('waterLevel');
 
+        resetLED();
         statusCard.className = 'card';
 
         if (status === 'BERSIH') {
             document.getElementById('ledGreen').classList.add('active');
             statusCard.classList.add('status-clean');
-            note.innerHTML = "<b>Status Normal:</b> Air bersih dan aman.";
+
+            note.innerHTML = `
+                ✅ <b>Air cocok untuk hidroponik</b><br>
+                Air terdeteksi memiliki tingkat kekeruhan rendah (${ntu} NTU),
+                sehingga nutrisi dapat larut dengan baik dan mudah diserap
+                oleh akar tanaman hidroponik.
+            `;
         } 
         else if (status === 'KERUH') {
             document.getElementById('ledYellow').classList.add('active');
             statusCard.classList.add('status-turbid');
-            note.innerHTML = "<b>Peringatan:</b> Air keruh.";
+
+            note.innerHTML = `
+                ⚠️ <b>Kurang ideal untuk hidroponik</b><br>
+                Air memiliki tingkat kekeruhan sedang (${ntu} NTU).
+                Disarankan melakukan penyaringan sebelum digunakan
+                agar tidak mengganggu penyerapan nutrisi.
+            `;
         } 
         else if (status === 'KOTOR') {
             document.getElementById('ledRed').classList.add('active');
             statusCard.classList.add('status-dirty');
-            note.innerHTML = "<b>Bahaya:</b> Air kotor!";
-        }
 
-        water.classList.add('active');
+            note.innerHTML = `
+                ❌ <b>Tidak cocok untuk hidroponik</b><br>
+                Air sangat keruh (${ntu} NTU) dan berpotensi
+                menghambat penyerapan nutrisi serta merusak
+                sistem perakaran tanaman SEGERA GANTI AIR!.
+            `;
+        }
     }
 
     function ambilDataSensor() {
@@ -486,6 +502,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+
 
 </body>
 </html>
