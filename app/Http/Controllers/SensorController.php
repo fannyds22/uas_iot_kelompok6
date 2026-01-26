@@ -32,13 +32,13 @@ class SensorController extends Controller
         $nilaikekeruhan = $request->nilaikekeruhan;
         
         //nilai status kekeruhan
-        if ($nilaikekeruhan <= 20 ){
-            $status = 'BERSIH';
-        } elseif ($nilaikekeruhan <= 50){
-            $status = 'KERUH';
-        } else {
-            $status = 'KOTOR';
-        }
+        if ($nilaikekeruhan > 75) {
+        $status = 'KERUH';
+    } elseif ($nilaikekeruhan > 30) {
+        $status = 'KOTOR';
+    } else {
+        $status = 'BERSIH';
+    }
         //simpan nilai ke DB
         Sensor::create([
             'nilai' => $nilaikekeruhan,
