@@ -378,9 +378,7 @@
         }
     </style>
 </head>
-
 <body>
-
 <div class="container">
     <h1>🌊 MONITORING KEKERUHAN AIR HIDROPONIK</h1>
 
@@ -418,19 +416,76 @@
     <div class="sensor-indicators">
         <div class="sensor-led">
             <div class="led-circle led-green" id="ledGreen"></div>
-            <div class="led-label">🟢 Air Bersih<br>(≤5 NTU)</div>
+            <div class="led-label">🟢 Air Bersih<br>(≤30 NTU)</div>
         </div>
 
         <div class="sensor-led">
             <div class="led-circle led-yellow" id="ledYellow"></div>
-            <div class="led-label">🟡 Air Keruh<br>(6-25 NTU)</div>
+            <div class="led-label">🟡 Air Keruh<br>(&gt;75)</div>
         </div>
 
         <div class="sensor-led">
             <div class="led-circle led-red" id="ledRed"></div>
-            <div class="led-label">🔴 Air Kotor<br>(>25 NTU)</div>
+            <div class="led-label">🔴 Air Kotor<br>(31–75 NTU)</div>
         </div>
     </div>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    function resetLED() {
+        document.getElementById('ledGreen').classList.remove('active');
+        document.getElementById('ledYellow').classList.remove('active');
+        document.getElementById('ledRed').classList.remove('active');
+    }
+
+    function updateUI(data) {
+        if (!data || data.nilai === null) return;
+
+        document.getElementById('ntuValue').innerText = data.nilai;
+        document.getElementById('statusAir').innerText = data.status;
+
+        resetLED();
+
+        const status = data.status.toUpperCase();
+        const statusCard = document.getElementById('statusCard');
+        const note = document.getElementById('intrusionNote');
+        const water = document.getElementById('waterLevel');
+
+        statusCard.className = 'card';
+
+        if (status === 'BERSIH') {
+            document.getElementById('ledGreen').classList.add('active');
+            statusCard.classList.add('status-clean');
+            note.innerHTML = "<b>Status Normal:</b> Air bersih dan aman.";
+        } 
+        else if (status === 'KERUH') {
+            document.getElementById('ledYellow').classList.add('active');
+            statusCard.classList.add('status-turbid');
+            note.innerHTML = "<b>Peringatan:</b> Air keruh.";
+        } 
+        else if (status === 'KOTOR') {
+            document.getElementById('ledRed').classList.add('active');
+            statusCard.classList.add('status-dirty');
+            note.innerHTML = "<b>Bahaya:</b> Air kotor!";
+        }
+
+        water.classList.add('active');
+    }
+
+    function ambilDataSensor() {
+        fetch('/bacasensor')
+            .then(res => res.json())
+            .then(data => updateUI(data))
+            .catch(err => console.error('Gagal ambil data:', err));
+    }
+
+    // ambil data tiap 2 detik
+    setInterval(ambilDataSensor, 2000);
+    ambilDataSensor();
+
+});
+</script>
+
 </body>
 </html>
