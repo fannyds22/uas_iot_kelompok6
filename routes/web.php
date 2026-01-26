@@ -8,7 +8,7 @@ Route::get('/', function () {
 });
 
 //route simpan data sensor
-Route::post('/sensor', [SensorController::class, 'store']);
+Route::post('/sensor', [SensorController::class, 'sensor']);
 //route baca data sensor terbaru (nilai + status)
 Route::get('/bacasensor', [SensorController::class, 'bacasensor']);
 //route baca status untuk alert

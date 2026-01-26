@@ -26,7 +26,7 @@ class SensorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function sensor(Request $request)
     {
         //ambil nilai kekeruhan dari request
         $nilaikekeruhan = $request->nilaikekeruhan;
@@ -39,11 +39,18 @@ class SensorController extends Controller
     } else {
         $status = 'BERSIH';
     }
-        //simpan nilai ke DB
-        Sensor::create([
+        // //simpan nilai ke DB
+        // Sensor::create([
+        //     'nilai' => $nilaikekeruhan,
+        //     'status' => $status
+        // ]);
+        Sensor::updateOrCreate( // membuat/mengupdate niali terbaru di db
+        ['id' => 1], // selalu id 1
+        [
             'nilai' => $nilaikekeruhan,
             'status' => $status
-        ]);
+        ]
+    );
         return response()->json([
             'success' => true,
             'status' => $status
